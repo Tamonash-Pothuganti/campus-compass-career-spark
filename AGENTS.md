@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Route files in src/routes stay thin; each page's UI lives in src/components/modules/<Name>Page.tsx (the stack forbids src/pages).
+- All "AI" outputs come from pure functions in src/lib/ai-engine.ts with tests in src/test/ai-engine.test.ts, so results are deterministic and explainable; swap to Lovable AI gateway server functions later without touching UI.
+- Mock datasets live in src/data, shared types in src/types.
+- Role, theme and the Career Engine → Learning Path selection are shared via src/components/layout/app-context.tsx (persisted in localStorage).

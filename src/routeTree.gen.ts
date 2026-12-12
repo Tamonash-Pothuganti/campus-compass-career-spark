@@ -10,33 +10,141 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdmissionsRouteImport } from './routes/admissions'
+import { Route as CareerEngineRouteImport } from './routes/career-engine'
+import { Route as DocsRouteImport } from './routes/docs'
+import { Route as InterviewPrepRouteImport } from './routes/interview-prep'
+import { Route as LearningPathRouteImport } from './routes/learning-path'
+import { Route as PerformanceRouteImport } from './routes/performance'
+import { Route as ResumeAnalyzerRouteImport } from './routes/resume-analyzer'
+import { Route as StudentsRouteImport } from './routes/students'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdmissionsRoute = AdmissionsRouteImport.update({
+  id: '/admissions',
+  path: '/admissions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CareerEngineRoute = CareerEngineRouteImport.update({
+  id: '/career-engine',
+  path: '/career-engine',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocsRoute = DocsRouteImport.update({
+  id: '/docs',
+  path: '/docs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InterviewPrepRoute = InterviewPrepRouteImport.update({
+  id: '/interview-prep',
+  path: '/interview-prep',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearningPathRoute = LearningPathRouteImport.update({
+  id: '/learning-path',
+  path: '/learning-path',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PerformanceRoute = PerformanceRouteImport.update({
+  id: '/performance',
+  path: '/performance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResumeAnalyzerRoute = ResumeAnalyzerRouteImport.update({
+  id: '/resume-analyzer',
+  path: '/resume-analyzer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudentsRoute = StudentsRouteImport.update({
+  id: '/students',
+  path: '/students',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admissions': typeof AdmissionsRoute
+  '/career-engine': typeof CareerEngineRoute
+  '/docs': typeof DocsRoute
+  '/interview-prep': typeof InterviewPrepRoute
+  '/learning-path': typeof LearningPathRoute
+  '/performance': typeof PerformanceRoute
+  '/resume-analyzer': typeof ResumeAnalyzerRoute
+  '/students': typeof StudentsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admissions': typeof AdmissionsRoute
+  '/career-engine': typeof CareerEngineRoute
+  '/docs': typeof DocsRoute
+  '/interview-prep': typeof InterviewPrepRoute
+  '/learning-path': typeof LearningPathRoute
+  '/performance': typeof PerformanceRoute
+  '/resume-analyzer': typeof ResumeAnalyzerRoute
+  '/students': typeof StudentsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admissions': typeof AdmissionsRoute
+  '/career-engine': typeof CareerEngineRoute
+  '/docs': typeof DocsRoute
+  '/interview-prep': typeof InterviewPrepRoute
+  '/learning-path': typeof LearningPathRoute
+  '/performance': typeof PerformanceRoute
+  '/resume-analyzer': typeof ResumeAnalyzerRoute
+  '/students': typeof StudentsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admissions'
+    | '/career-engine'
+    | '/docs'
+    | '/interview-prep'
+    | '/learning-path'
+    | '/performance'
+    | '/resume-analyzer'
+    | '/students'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/admissions'
+    | '/career-engine'
+    | '/docs'
+    | '/interview-prep'
+    | '/learning-path'
+    | '/performance'
+    | '/resume-analyzer'
+    | '/students'
+  id:
+    | '__root__'
+    | '/'
+    | '/admissions'
+    | '/career-engine'
+    | '/docs'
+    | '/interview-prep'
+    | '/learning-path'
+    | '/performance'
+    | '/resume-analyzer'
+    | '/students'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdmissionsRoute: typeof AdmissionsRoute
+  CareerEngineRoute: typeof CareerEngineRoute
+  DocsRoute: typeof DocsRoute
+  InterviewPrepRoute: typeof InterviewPrepRoute
+  LearningPathRoute: typeof LearningPathRoute
+  PerformanceRoute: typeof PerformanceRoute
+  ResumeAnalyzerRoute: typeof ResumeAnalyzerRoute
+  StudentsRoute: typeof StudentsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +156,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admissions': {
+      id: '/admissions'
+      path: '/admissions'
+      fullPath: '/admissions'
+      preLoaderRoute: typeof AdmissionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/career-engine': {
+      id: '/career-engine'
+      path: '/career-engine'
+      fullPath: '/career-engine'
+      preLoaderRoute: typeof CareerEngineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/docs': {
+      id: '/docs'
+      path: '/docs'
+      fullPath: '/docs'
+      preLoaderRoute: typeof DocsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/interview-prep': {
+      id: '/interview-prep'
+      path: '/interview-prep'
+      fullPath: '/interview-prep'
+      preLoaderRoute: typeof InterviewPrepRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learning-path': {
+      id: '/learning-path'
+      path: '/learning-path'
+      fullPath: '/learning-path'
+      preLoaderRoute: typeof LearningPathRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/performance': {
+      id: '/performance'
+      path: '/performance'
+      fullPath: '/performance'
+      preLoaderRoute: typeof PerformanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resume-analyzer': {
+      id: '/resume-analyzer'
+      path: '/resume-analyzer'
+      fullPath: '/resume-analyzer'
+      preLoaderRoute: typeof ResumeAnalyzerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/students': {
+      id: '/students'
+      path: '/students'
+      fullPath: '/students'
+      preLoaderRoute: typeof StudentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdmissionsRoute: AdmissionsRoute,
+  CareerEngineRoute: CareerEngineRoute,
+  DocsRoute: DocsRoute,
+  InterviewPrepRoute: InterviewPrepRoute,
+  LearningPathRoute: LearningPathRoute,
+  PerformanceRoute: PerformanceRoute,
+  ResumeAnalyzerRoute: ResumeAnalyzerRoute,
+  StudentsRoute: StudentsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
