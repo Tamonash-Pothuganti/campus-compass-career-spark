@@ -299,7 +299,7 @@ erDiagram
         string id PK
         string title
         string salary_range
-        int[] demand_trend
+        string demand_trend
     }
     UNIVERSITY {
         string name PK
